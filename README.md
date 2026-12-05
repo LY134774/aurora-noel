@@ -2,6 +2,16 @@
 
 一个可在手机和电脑上游玩的 3D 圣诞树网页。场景包括极光、飘雪、灯串、礼盒和逐张出现的照片相框。公开版使用程序绘制的示例图。
 
+
+**[在线体验](https://ly134774.github.io/aurora-noel/)** · **[下载 HTML，双击打开](https://github.com/LY134774/aurora-noel/releases/latest/download/Aurora-Noel.html)**
+
+![实录动图，展示封面飘落、树的旋转与绽放、相框翻出](docs/aurora-noel-demo.gif)
+
+## 直接使用
+
+- **手机与电脑** · 点「在线体验」，在浏览器中打开。手机允许摄像头后可使用手势。
+- **电脑单文件** · 下载 `Aurora-Noel.html`，双击或用 Chrome、Edge 打开，立即体验圣诞树和示例相册。摄像头手势需要联网，手机建议用在线入口。
+
 ## 本地运行
 
 需要 Node.js 22.12+ 和 pnpm。在项目目录执行：
