@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#06111c" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <meta name="description" content="在极光下点亮你的圣诞树，收藏属于你的冬夜回忆。" />
+    <title>Merry Christmas</title>
+    <style>
+html,body{margin:0;min-height:100%;background:#071420;color:#f9f1df;color-scheme:dark}.intro{font-family:"DM Sans","Microsoft YaHei UI","PingFang SC",sans-serif}.intro[hidden]{display:none}.intro button{font-family:inherit;cursor:pointer}.intro button:disabled{cursor:progress}.intro button:focus-visible{outline:2px solid #f3cb8e;outline-offset:4px}.intro p[hidden]{display:none}
+.intro{position:fixed;z-index:9;inset:0;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#19394a 0%,#102633 34%,#071522 67%,#030c15 94%)}
+.intro::before{content:"";position:absolute;inset:-18%;background:radial-gradient(ellipse at 67% 4%,#1a796a5c 0%,transparent 49%),radial-gradient(ellipse at 95% 51%,#4d25643f 0%,transparent 48%),radial-gradient(ellipse at 2% 22%,#425a804a,transparent 45%);filter:blur(26px);animation:polar-drift 12s ease-in-out infinite alternate;pointer-events:none}
+.intro canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.intro-brand{position:absolute;top:max(24px,env(safe-area-inset-top));display:flex;align-items:center;gap:8px;font-size:11px}
+.intro-brand{left:max(28px,env(safe-area-inset-left));color:#ecd0a5;letter-spacing:.20em}
+.intro-copy{position:relative;text-align:center;padding:20px;max-width:100%;transform:translateY(-14px)}
+.intro-flake{color:#edc48d;filter:drop-shadow(0 0 12px #f4ce8c82)}
+.intro-copy h1{margin:13px 0 0;font:500 clamp(55px,10vw,152px)/.88 var(--serif,Georgia,serif);letter-spacing:-.035em;color:#fff0d2;text-shadow:0 0 40px #e6b87764}
+.intro-copy h1 em{color:#f3c998;font-weight:500}
+.intro-copy p{font-size:clamp(13px,1.5vw,21px);color:#e8e4d2;margin:20px 0 0;line-height:1.65;letter-spacing:.12em}
+.intro-rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 0 0;color:#e5be82}
+.intro-rule::before,.intro-rule::after{content:"";width:55px;height:1px;background:linear-gradient(90deg,transparent,#e9c18e9d)}
+.intro-rule::after{transform:rotate(180deg)}
+.intro-enter{position:absolute;bottom:max(11vh,calc(env(safe-area-inset-bottom) + 28px));left:0;right:0;display:flex;justify-content:center}
+.intro-enter button{display:flex;align-items:center;gap:10px;padding:11px 14px;color:#ffe7b9;background:#152933;border:1px solid #e4bf8d79;border-radius:7px;font-size:12px;min-height:44px}
+.intro-enter button:hover{border-color:#f5cea0;background:#283c43}
+@keyframes polar-drift{from{transform:translateX(-3%) rotate(-4deg)}to{transform:translateX(4%) rotate(3deg)}}
+@media(max-width:759px){.intro-copy h1 em{display:block}.intro-brand{left:13px}}
+@media(prefers-reduced-motion:reduce){.intro::before{animation:none}}
+    </style>
+  </head>
+  <body>
+
+    <audio id="cover-audio" src="https://nobody-r.github.io/christmas-tree/audio/christmas-by-ikson.mp3"
+      crossorigin="anonymous" preload="none" autoplay loop></audio>
+    <section class="intro" aria-label="圣诞开场">
+      <canvas aria-hidden="true"></canvas>
+      <div class="intro-brand"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5M9 4l3 3 3-3m-6 16 3-3 3 3"/></svg> AURORA NOËL</div>
+      <div class="intro-copy">
+        <svg class="intro-flake" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5M9 4l3 3 3-3m-6 16 3-3 3 3"/></svg>
+        <h1>Merry <em>Christmas</em></h1>
+        <p>愿今夜的星光，落在你身旁。</p>
+        <div class="intro-rule" aria-hidden="true"><span>✦</span></div>
+        <p data-album-error role="status" hidden>相册链接无效或无法解锁。</p>
+      </div>
+      <div class="intro-enter">
+        <button type="button"><span>进入圣诞树</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+      </div>
+    </section>
+    <script>
+      (() => {
+        const cover = document.querySelector('.intro');
+        const audio = document.getElementById('cover-audio');
+        const enter = cover.querySelector('button');
+        /* cover-animation */
+        audio.volume = .58;
+        cover.addEventListener('click', () => {
+          if (!audio.dataset.managed && audio.paused) audio.play().catch(() => {});
+        }, { capture: true });
+        enter.addEventListener('click', () => {
+          cover.dataset.entered = 'true';
+          enter.disabled = true;
+          enter.querySelector('span').textContent = '正在准备圣诞树…';
+          cover.dispatchEvent(new Event('aurora:enter'));
+        });
+      })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
